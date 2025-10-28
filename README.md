@@ -68,3 +68,86 @@ This project is intended for students learning web automation, QA automation, or
 ---
 
 **For questions, please contact TA(paklonip).**
+
+
+# Multi-threaded Price Monitoring and Purchase System (Task 4)
+
+## Overview
+This is a Python-based multi-threaded price monitoring and automatic purchase system that can real-time monitor the price and inventory status of specified products, and automatically execute ordering and payment operations when the price is below the set threshold. The system uses multi-threaded concurrent processing and can monitor multiple products simultaneously to improve purchase efficiency.
+
+## Features
+- Automatic login to obtain authentication token
+- Multi-threaded concurrent monitoring of multiple products
+- Automatic order triggering mechanism based on price threshold
+- Automatic order creation and payment process
+- Real-time printing of operation logs and result statistics
+- Configurable purchase strategy parameters
+
+## Requirements
+- Python 3.x
+- Required dependencies:
+  - requests
+  - tenacity
+  - concurrent.futures
+
+## Configuration Instructions
+Key parameters of the system can be configured at the top of the code:
+- `BASE_URL`: Target website base URL
+- `USER_EMAIL` and `USER_PASSWORD`: Login account information
+- `TARGET_PRODUCTS`: List of target products read from JSON file
+- `QUANTITY_PER_ATTEMPT`: Quantity for each purchase attempt
+- `THREAD_POOL_SIZE`: Thread pool size (maximum 300 threads)
+- `TOTAL_PURCHASE_DURATION`: Total purchase duration (seconds)
+- `PRICE_THRESHOLD_MULTIPLIER`: Price threshold multiplier (place order when current price is below this ratio of original price)
+
+## Usage
+1. Ensure required dependencies are installed
+2. Configure the `target_products.json` file and add product information to be monitored
+3. Modify login information and other necessary configurations in the code
+4. Run the script: `python buy_fast.py`
+
+## Notes
+- Please comply with the usage rules and relevant laws and regulations of the target website
+- Excessively high request frequency may result in temporary IP blocking
+- The system will output log information in real-time during operation for easy progress monitoring
+
+# 多线程价格监控与抢购系统(任务4)
+
+## 概述
+这是一个基于Python的多线程价格监控与自动抢购系统，能够实时监控指定商品的价格和库存状态，当价格低于设定阈值时自动执行下单单和支付操作。系统采用多线程并发处理，可同时监控多个商品，提高抢购效率。
+
+## 功能特点
+- 自动登录获取认证令牌
+- 多线程并发监控多个商品
+- 基于价格阈值的自动下单触发机制
+- 自动完成订单创建和支付流程
+- 实时打印操作日志和结果统计
+- 可配置的抢购策略参数
+
+## 环境要求
+- Python 3.x
+- 所需依赖包：
+  - requests
+  - tenacity
+  - concurrent.futures
+
+## 配置说明
+系统关键参数可在代码头部进行配置：
+- `BASE_URL`: 目标网站基础URL
+- `USER_EMAIL` 和 `USER_PASSWORD`: 登录账号信息
+- `TARGET_PRODUCTS`: 从JSON文件读取的目标商品列表
+- `QUANTITY_PER_ATTEMPT`: 每次尝试购买的数量
+- `THREAD_POOL_SIZE`: 线程池大小（最多300个线程）
+- `TOTAL_PURCHASE_DURATION`: 总抢购时长（秒）
+- `PRICE_THRESHOLD_MULTIPLIER`: 价格阈值倍数（当前价格低于原价的此比例时下单）
+
+## 使用方法
+1. 确保已安装所需依赖包
+2. 配置`target_products.json`文件，添加需要监控的商品信息
+3. 修改代码中的登录信息和其他必要配置
+4. 运行脚本：`python buy_fast.py`
+
+## 注意事项
+- 请遵守目标网站的使用规则和相关法律法规
+- 过高的请求频率可能导致IP被暂时封禁
+- 系统运行过程中会实时输出日志信息，方便监控进度
